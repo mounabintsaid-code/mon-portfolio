@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILADI Mouna - Portfolio Contrôleur de Gestion & Data Analyste</title>
+    <meta name="description" content="Portfolio professionnel de Mouna MILADI. Contrôleur de gestion expérimenté se spécialisant en Data Analyse et automatisation IA.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Design System / Variables CSS */
+        :root[data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-primary: #0ea5e9;
+            --accent-secondary: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --badge-bg: rgba(14, 165, 233, 0.15);
+            --badge-text: #38bdf8;
+        }
+
+        :root[data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-primary: #0284c7;
+            --accent-secondary: #4f46e5;
+            --accent-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            --border-color: rgba(0, 0, 0, 0.06);
+            --badge-bg: rgba(2, 132, 199, 0.1);
+            --badge-text: #0284c7;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background-color: rgba(var(--bg-primary), 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 9rem 0 5rem 0;
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title-gradient {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.5);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.7);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background-color: var(--bg-tertiary);
+        }
+
+        /* Profile Quick Stats Card */
+        .hero-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-contact {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-primary);
+        }
+
+        /* General Section Layout */
+        section.section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Profil / Bio */
+        .about-text {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Compétences Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transform: translateY(0);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px -15px rgba(0,0,0,0.3);
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--accent-primary);
+        }
+
+        .skill-card h3 svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Expériences Section (Interactive Timeline) */
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.4);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+        }
+
+        .timeline-content {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .timeline-meta span.company {
+            color: var(--accent-primary);
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+        }
+
+        .timeline-desc li {
+            margin-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tab Content Control */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Formations Section */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .edu-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+        }
+
+        .edu-year {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-school {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 0;
+            text-align: center;
+            background: radial-gradient(circle at bottom, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+        }
+
+        .contact-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3.5rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero {
+                padding: 7rem 0 3rem 0;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            nav .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">MM Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#experiences">Expériences</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg class="sun-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-2.293 4a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM10 17a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4-2.293a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm2.293-4a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 5a5 5 0 100 10 5 5 0 000-10z" />
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>Bonjour, je suis <br><span class="hero-title-gradient">MILADI Mouna</span></h1>
+                    <div class="hero-subtitle">Contrôleur de Gestion &amp; Data Analyste</div>
+                    <p class="hero-description">
+                        Forte de 20 ans d'expérience en finance d'entreprise, consolidation et comptabilité, j'évolue aujourd'hui vers la Data Analyse en y intégrant la puissance de l'Intelligence Artificielle Générative pour automatiser et fiabiliser les reportings et tableaux de bord.
+                    </p>
+                    <div class="cta-group">
+                        <a href="#contact" class="btn btn-primary">Me Contacter</a>
+                        <a href="#experiences" class="btn btn-secondary">Voir mon Parcours</a>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <h3 style="font-size:1.4rem; margin-bottom:1.5rem; font-family:'Outfit'">Informations</h3>
+                    <div class="quick-contact">
+                        <div class="contact-item">
+                            <!-- User Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            <span>44 ans, Permis B</span>
+                        </div>
+                        <div class="contact-item">
+                            <!-- Mail Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span>miladimouna@yahoo.fr</span>
+                        </div>
+                        <div class="contact-item">
+                            <!-- Phone Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <span>06 24 99 52 25</span>
+                        </div>
+                        <div class="contact-item">
+                            <!-- Map Pin Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>Bourg-en-Bresse, France</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profil / Bio Section -->
+    <section class="section" id="profil">
+        <div class="container">
+            <div class="section-header">
+                <h2>Profil Professionnel</h2>
+                <p>Contrôleur de gestion en transition vers la Data Analyse</p>
+            </div>
+            <p class="about-text">
+                Contrôleur de gestion expérimenté avec un solide bagage en finance d'entreprise, consolidation internationale et comptabilité bancaire, je capitalise aujourd'hui sur mes compétences analytiques pour évoluer vers le métier de Data Analyste. Maîtrisant les reportings complexes, la manipulation de bases de données et l'optimisation d'outils d'aide à la décision, j'intègre désormais l'intelligence artificielle générative pour automatiser les flux de données et fiabiliser les analyses financières et opérationnelles.
+            </p>
+        </div>
+    </section>
+
+    <!-- Compétences Section -->
+    <section class="section" id="competences">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mes Compétences</h2>
+                <p>Combinaison d'expertise financière, d'analyse de données et d'outils d'IA</p>
+            </div>
+            <div class="skills-grid">
+                <!-- Card 1: Finance -->
+                <div class="skill-card">
+                    <h3>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Finance &amp; Gestion
+                    </h3>
+                    <div class="skill-badges">
+                        <span class="badge">Budgets &amp; Prévisions</span>
+                        <span class="badge">Coûts de revient</span>
+                        <span class="badge">Reporting IFRS / US GAAP</span>
+                        <span class="badge">Consolidation</span>
+                        <span class="badge">Clôtures Comptables</span>
+                        <span class="badge">Gestion de Provisions</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Data -->
+                <div class="skill-card">
+                    <h3>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                        Data &amp; Base de données
+                    </h3>
+                    <div class="skill-badges">
+                        <span class="badge">Excel Avancé</span>
+                        <span class="badge">Access &amp; SQL</span>
+                        <span class="badge">Magnitude</span>
+                        <span class="badge">Sage 100</span>
+                        <span class="badge">Stripe API</span>
+                        <span class="badge">Google Workspace</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: AI -->
+                <div class="skill-card">
+                    <h3>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        IA &amp; Automatisation
+                    </h3>
+                    <div class="skill-badges">
+                        <span class="badge">Prompt Engineering</span>
+                        <span class="badge">ChatGPT / Gemini</span>
+                        <span class="badge">Automatisation de flux</span>
+                        <span class="badge">Scripts &amp; Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expériences Section -->
+    <section class="section" id="experiences">
+        <div class="container">
+            <div class="section-header">
+                <h2>Expériences Professionnelles</h2>
+                <p>Mon parcours dans la finance, la comptabilité et la formation en ligne</p>
+            </div>
+
+            <!-- Interactivité : Onglets pour catégoriser le parcours -->
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab(event, 'finance')">Finance &amp; Gestion</button>
+                <button class="tab-btn" onclick="switchTab(event, 'enseigne')">Enseignement &amp; Autre</button>
+            </div>
+
+            <!-- Onglet Finance -->
+            <div id="finance" class="tab-content active">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">Pazapa en ligne (Télétravail)</span>
+                                <span>2020 - 2025</span>
+                            </div>
+                            <h3 class="timeline-title">Gestion Comptable et Financière</h3>
+                            <ul class="timeline-desc">
+                                <li>Pilotage de la facturation récurrente et suivi comptable rigoureux via l'outil Stripe.</li>
+                                <li>Production et analyse des reportings financiers périodiques pour la direction.</li>
+                                <li>Optimisation du recouvrement : gestion proactive des impayés et sécurisation des paiements.</li>
+                                <li>Médiation et traitement de 100% des litiges clients complexes.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">Le Local (Bourg-en-Bresse)</span>
+                                <span>2012</span>
+                            </div>
+                            <h3 class="timeline-title">Contrôleuse de Gestion</h3>
+                            <ul class="timeline-desc">
+                                <li>Production des reportings financiers selon les normes françaises et le référentiel IFRS.</li>
+                                <li>Animation du contrôle budgétaire de l'entreprise (CA 4M€) et analyse des écarts.</li>
+                                <li>Participation active aux travaux de clôtures comptables mensuelles et annuelles.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">SBI (Péronnas)</span>
+                                <span>2008 - 2009</span>
+                            </div>
+                            <h3 class="timeline-title">Contrôleuse de Gestion</h3>
+                            <ul class="timeline-desc">
+                                <li>Conception des reportings financiers conformément aux normes US GAAP (CA 10M€).</li>
+                                <li>Calcul précis des coûts de revient, fixation des prix et valorisation des stocks.</li>
+                                <li>Sécurisation des clôtures comptables, provisions et avoirs.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">Mecaplast Group (Izernore)</span>
+                                <span>2007 - 2008</span>
+                            </div>
+                            <h3 class="timeline-title">Analyste de Gestion Central International</h3>
+                            <ul class="timeline-desc">
+                                <li>Consolidation des résultats financiers pour 13 filiales internationales (CA 280M€).</li>
+                                <li>Analyse de cohérence et réconciliation systématique des flux intercompany.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet Enseignement -->
+            <div id="enseigne" class="tab-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">Pazapa en ligne (Télétravail)</span>
+                                <span>2016 - 2020</span>
+                            </div>
+                            <h3 class="timeline-title">Professeur de Français Collège</h3>
+                            <ul class="timeline-desc">
+                                <li>Enseignement et animation dynamique de classes virtuelles interactives.</li>
+                                <li>Conception autonome de capsules vidéos éducatives, cartes mentales et évaluations personnalisées.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">Merck Santé (Lyon)</span>
+                                <span>2007</span>
+                            </div>
+                            <h3 class="timeline-title">Chargée d’Études Économiques Export</h3>
+                            <ul class="timeline-desc">
+                                <li>Suivi analytique et contrôle des prix d'achat/vente appliqués par les filiales dans le monde.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="company">Crédit Agricole Centre Est</span>
+                                <span>2004 - 2005</span>
+                            </div>
+                            <h3 class="timeline-title">Mission d’Audit Comptable</h3>
+                            <ul class="timeline-desc">
+                                <li>Cartographie des schémas comptables applicables aux produits d'épargne financière.</li>
+                                <li>Modélisation et optimisation des circuits d’information internes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formation Section -->
+    <section class="section" id="formation">
+        <div class="container">
+            <div class="section-header">
+                <h2>Formations &amp; Diplômes</h2>
+                <p>Mes qualifications académiques et professionnelles</p>
+            </div>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <div class="edu-year">2013 - 2014</div>
+                    <h3>Formation DCG</h3>
+                    <div class="edu-school">Greta Tertiaire (Lyon)</div>
+                    <p style="margin-top:0.8rem; color:var(--text-secondary); font-size:0.9rem">Spécialisation comptabilité approfondie et contrôle de gestion.</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-year">2004</div>
+                    <h3>3ème Cycle Audit et CG</h3>
+                    <div class="edu-school">ESCI de l'Ain (Bourg-en-Bresse)</div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-year">2003</div>
+                    <h3>Maîtrise IUP Sciences de Gestion</h3>
+                    <div class="edu-school">IAE de Lyon III</div>
+                    <p style="margin-top:0.8rem; color:var(--text-secondary); font-size:0.9rem">Spécialisation Finance d'Entreprises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h3>Collaborons ensemble</h3>
+                <p>N'hésitez pas à me contacter pour toute opportunité en Data Analyse ou Contrôle de Gestion.</p>
+                <a href="mailto:miladimouna@yahoo.fr" class="btn btn-primary" style="gap:0.5rem">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    M'envoyer un e-mail
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MILADI Mouna. Tous droits réservés.</p>
+            <p>Conçu avec soin via Antigravity.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Dark / Light Theme Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Load saved theme or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', savedTheme);
+        updateToggleIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleIcon(newTheme);
+        });
+
+        function updateToggleIcon(theme) {
+            const btn = document.getElementById('themeToggle');
+            if (theme === 'light') {
+                btn.innerHTML = `
+                    <!-- Moon Icon -->
+                    <svg viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                    </svg>
+                `;
+            } else {
+                btn.innerHTML = `
+                    <!-- Sun Icon -->
+                    <svg viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-2.293 4a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM10 17a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4-2.293a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm2.293-4a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 5a5 5 0 100 10 5 5 0 000-10z" />
+                    </svg>
+                `;
+            }
+        }
+
+        // Tab Switching Logic
+        function switchTab(evt, category) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(category).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
